@@ -1,0 +1,97 @@
+:root {
+  --bg: #f2f2f7;
+  --card: #fff;
+  --text: #1c1c1e;
+  --sub: #6e6e73;
+  --sep: rgba(60, 60, 67, 0.12);
+  --accent: #ff7a45; /* warm orange, same family as the TV's day wallpaper */
+  --ok: #34c759;
+  --warn: #ff9f0a;
+  --off: #aeaeb2;
+  --err: #d70015;
+  color-scheme: light dark;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #000;
+    --card: #1c1c1e;
+    --text: #f2f2f7;
+    --sub: #98989f;
+    --sep: rgba(84, 84, 88, 0.6);
+    --err: #ff6961;
+  }
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; background: var(--bg); color: var(--text); }
+body {
+  font: 17px/1.35 -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -webkit-text-size-adjust: 100%;
+}
+main {
+  max-width: 480px;
+  margin: 0 auto;
+  padding: calc(env(safe-area-inset-top) + 20px) 16px calc(env(safe-area-inset-bottom) + 24px);
+}
+header { display: flex; align-items: center; justify-content: space-between; }
+h1 { font-size: 34px; font-weight: 700; letter-spacing: 0.01em; margin: 0; }
+h2 { font-size: 22px; margin: 0 0 6px; }
+.caption { font-size: 13px; color: var(--sub); margin: 6px 0 0; }
+.center { text-align: center; }
+.error { font-size: 13px; color: var(--err); min-height: 1em; margin: 8px 0 0; }
+
+.pill {
+  display: inline-flex; align-items: center; gap: 6px;
+  font: 600 13px/1 inherit; font-family: inherit;
+  color: var(--text); background: var(--card);
+  border: 0; border-radius: 999px; padding: 8px 12px;
+  cursor: pointer;
+}
+.dot { width: 8px; height: 8px; border-radius: 50%; background: var(--off); transition: background 0.3s; }
+.pill[data-state="online"] .dot { background: var(--ok); }
+.pill[data-state="connecting"] .dot { background: var(--warn); }
+
+.card { background: var(--card); border-radius: 16px; padding: 16px; margin-top: 16px; }
+.preview-card { padding: 12px; }
+#preview {
+  display: block; width: 100%; height: auto; border-radius: 10px;
+  image-rendering: pixelated; /* show the TV's real pixels */
+}
+.section-label {
+  display: block; font-size: 13px; font-weight: 600; color: var(--sub);
+  text-transform: uppercase; letter-spacing: 0.04em; margin-bottom: 8px;
+}
+textarea, input {
+  width: 100%; font: inherit; color: var(--text);
+  background: var(--bg); border: 1px solid var(--sep); border-radius: 12px;
+  padding: 12px; resize: none; outline: none;
+  font-size: 17px; /* >= 16 px: iOS won't zoom on focus */
+}
+textarea:focus, input:focus { border-color: var(--accent); }
+.row { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 12px; }
+.row.end { justify-content: flex-end; }
+
+button { font-family: inherit; -webkit-tap-highlight-color: transparent; }
+.primary {
+  font-size: 17px; font-weight: 600; color: #fff; background: var(--accent);
+  border: 0; border-radius: 12px; padding: 12px 24px; min-height: 44px; cursor: pointer;
+  transition: opacity 0.2s, transform 0.1s;
+}
+.primary:active { transform: scale(0.97); }
+.primary:disabled { opacity: 0.35; cursor: default; transform: none; }
+.link {
+  font-size: 15px; color: var(--accent); background: none; border: 0;
+  padding: 12px 8px; min-height: 44px; cursor: pointer;
+}
+main > .link { display: block; margin: 16px auto 0; color: var(--sub); }
+
+dialog {
+  width: min(92vw, 400px); border: 0; border-radius: 20px; padding: 20px;
+  background: var(--card); color: var(--text);
+}
+dialog::backdrop { background: rgba(0, 0, 0, 0.35); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); }
+dialog input { margin-top: 14px; }
+
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; }
+}

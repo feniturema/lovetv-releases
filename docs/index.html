@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net; connect-src wss://n607a11a.ala.asia-southeast1.emqxsl.com:8084; style-src 'self' 'unsafe-inline'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="LoveTV">
+<meta name="theme-color" content="#f2f2f7">
+<title>LoveTV</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <header>
+    <h1>LoveTV</h1>
+    <button id="status" class="pill" type="button" aria-live="polite">
+      <span class="dot"></span><span id="status-text">Connecting…</span>
+    </button>
+  </header>
+  <p id="her-time" class="caption"></p>
+
+  <section class="card preview-card" aria-label="Preview on the TV">
+    <canvas id="preview" width="174" height="78" aria-hidden="true"></canvas>
+    <p class="caption center" id="preview-note">This is exactly what the TV will show.</p>
+  </section>
+
+  <section class="card">
+    <label for="text" class="section-label">Message</label>
+    <textarea id="text" rows="3" maxlength="80" placeholder="Write something sweet…" autocomplete="off"></textarea>
+    <div class="row">
+      <span id="fit" class="caption"></span>
+      <button id="send" class="primary" type="button" disabled>Send</button>
+    </div>
+    <p id="delivery" class="caption" aria-live="polite"></p>
+  </section>
+
+  <button id="settings" class="link" type="button">Password</button>
+</main>
+
+<dialog id="login">
+  <form method="dialog" id="login-form">
+    <h2>Connect</h2>
+    <p class="caption">Enter the LoveTV web password. It stays on this phone only.</p>
+    <input id="pass" type="password" autocomplete="current-password" placeholder="Password" required>
+    <p id="login-error" class="error" aria-live="assertive"></p>
+    <div class="row end">
+      <button id="forget" class="link" type="button">Forget</button>
+      <button class="primary" type="submit">Connect</button>
+    </div>
+  </form>
+</dialog>
+
+<script src="https://cdn.jsdelivr.net/npm/mqtt@5.17.0/dist/mqtt.min.js"
+        integrity="sha384-lZUG9jmSBWAyKNozVczkWRUdfxVgKyhOKY1Do0G71s6q+DxHIsq+JAHZNGb9nFoO"
+        crossorigin="anonymous"></script>
+<script src="render.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
